@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops and Events | Riverbend Yoga Studio</title>
+  <meta name="description" content="January workshops at Riverbend Yoga Studio and a short form to request a spot in a class or workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrapper">
+      <p class="logo"><a href="index.html"><img src="images/yoga-logo_c.png" alt="Riverbend Yoga Studio home page" width="208" height="151"></a></p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Classes and Pricing</a></li>
+          <li><a href="about.html">About the Studio</a></li>
+          <li><a href="events.html" aria-current="page">Workshops and Events</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Workshops and Events</h1>
+    <p>Each month we run a few small workshops alongside our regular classes. They are a relaxed way to try something new, and beginners are always welcome.</p>
+
+    <section>
+      <h2>January Workshops</h2>
+      <p>Each workshop costs $20, paid at the studio on the day. Places are limited to 12 people.</p>
+      <div class="cards">
+        <article class="card card-wide">
+          <h3>Breath and Balance for Beginners</h3>
+          <p><time datetime="2027-01-09">Saturday, January 9, 2027</time>, 10:30 a.m. to 12:00 p.m.</p>
+          <p>A first step into yoga for complete beginners. We practice simple breathing, a handful of basic poses and how to use blocks and chairs for support.</p>
+          <figure>
+            <img src="images/yoga-workshop_c.png" alt="Smiling students sitting cross-legged on mats, facing their teacher in a sunlit studio" width="640" height="393">
+            <figcaption>Breath and Balance for Beginners, Saturday, January 9: a small group and an easy pace.</figcaption>
+          </figure>
+        </article>
+
+        <article class="card">
+          <h3>Chair Yoga for Healthy Joints</h3>
+          <p><time datetime="2027-01-16">Saturday, January 16, 2027</time>, 10:30 a.m. to 11:30 a.m.</p>
+          <p>The whole session is done sitting on a chair or standing beside it. It is planned for older adults and for anyone with stiff knees, hips or shoulders.</p>
+        </article>
+
+        <article class="card">
+          <h3>Desk Reset: Lunch-Hour Stretch</h3>
+          <p><time datetime="2027-01-20">Wednesday, January 20, 2027</time>, 12:15 p.m. to 1:00 p.m.</p>
+          <p>Forty-five minutes to undo a morning at the desk. Come in your work clothes. You do not need a mat or a change of clothes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="request-a-spot">
+      <h2>Request a Spot</h2>
+      <p>Use this form to save a place in a workshop or to ask about any class. No payment is taken here, and we reply within one business day. All fields are required unless they are marked optional.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+          <p>
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="2" maxlength="80" required>
+          </p>
+          <p>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="phone">Phone number (optional, for example 555-555-0142)</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" title="10 digits, for example 555-555-0142">
+          </p>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend>Preferred contact method</legend>
+          <p>
+            <input type="radio" id="contact-email" name="contact-method" value="email" required>
+            <label for="contact-email">Email</label>
+          </p>
+          <p>
+            <input type="radio" id="contact-phone" name="contact-method" value="phone" required>
+            <label for="contact-phone">Phone</label>
+          </p>
+        </fieldset>
+
+        <fieldset class="choice-group">
+          <legend>Experience level</legend>
+          <p>
+            <input type="radio" id="exp-new" name="experience" value="new" required>
+            <label for="exp-new">New to yoga</label>
+          </p>
+          <p>
+            <input type="radio" id="exp-some" name="experience" value="some" required>
+            <label for="exp-some">Some experience</label>
+          </p>
+          <p>
+            <input type="radio" id="exp-experienced" name="experience" value="experienced" required>
+            <label for="exp-experienced">Experienced</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your request</legend>
+          <p>
+            <label for="interest">Class or event you are interested in</label>
+            <select id="interest" name="interest" required>
+              <option value="">Choose a class or workshop</option>
+              <option value="not-sure">Not sure yet, please help me choose</option>
+              <optgroup label="Classes">
+                <option value="gentle-yoga">Gentle Yoga</option>
+                <option value="vinyasa-flow">Vinyasa Flow</option>
+                <option value="restorative-yoga">Restorative Yoga</option>
+                <option value="private-session">Private session</option>
+              </optgroup>
+              <optgroup label="January workshops">
+                <option value="breath-and-balance">Breath and Balance for Beginners (January 9)</option>
+                <option value="chair-yoga">Chair Yoga for Healthy Joints (January 16)</option>
+                <option value="desk-reset">Desk Reset: Lunch-Hour Stretch (January 20)</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="5" cols="40" maxlength="500"></textarea>
+          </p>
+        </fieldset>
+
+        <p><button type="submit">Request a spot</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrapper">
+      <address>
+        Riverbend Yoga Studio<br>
+        214 River Road, Suite 2<br>
+        Phone: <a href="tel:+15555550142">555-555-0142</a><br>
+        Email: <a href="mailto:hello@riverbendyoga.example.com">hello@riverbendyoga.example.com</a>
+      </address>
+      <p><small>&copy; 2026 Riverbend Yoga Studio</small></p>
+    </div>
+  </footer>
+</body>
+</html>

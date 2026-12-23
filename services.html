@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
@@ -29,10 +30,21 @@
     <h1>Classes and Pricing</h1>
     <p>We keep our timetable simple: three kinds of group class, plus private sessions for anyone who would like one-to-one attention. If you are not sure where to start, <a href="events.html#request-a-spot">send us a request and we will help you choose</a>.</p>
 
+    <section id="class-finder" hidden>
+      <h2>Find Your Class</h2>
+      <p>Choose what matters most to you and we will show the classes that fit. You can also mark one class as your favorite, and we will fill it in on the request form for you.</p>
+      <div class="finder-options" id="finder-options" role="group" aria-label="What matters most to you"></div>
+      <div class="finder-result">
+        <p id="finder-summary" role="status"></p>
+        <ul id="finder-list"></ul>
+      </div>
+      <p class="callout" id="favorite-class" role="status" hidden>Your favorite: <strong id="favorite-name"></strong>. Nothing is booked yet. <a href="events.html#request-a-spot">Request a spot</a>.</p>
+    </section>
+
     <section>
       <h2>Class Types</h2>
       <div class="cards">
-        <article class="card">
+        <article class="card" data-class="gentle-yoga">
           <h3>Gentle Yoga</h3>
           <p>A slow, steady class with plenty of time in each pose. Every movement can be done on the mat or with the support of a chair, which makes this the best place to start if you are new, coming back after a break or looking after stiff joints.</p>
           <ul>
@@ -42,7 +54,7 @@
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-class="vinyasa-flow">
           <h3>Vinyasa Flow</h3>
           <p>A flowing class in which one pose leads into the next, in time with your breath. It builds strength and focus, and the 45-minute lunchtime slot is planned for people with full working days.</p>
           <ul>
@@ -52,7 +64,7 @@
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-class="restorative-yoga">
           <h3>Restorative Yoga</h3>
           <p>A quiet evening class. You rest in a few supported poses, held up by bolsters and blankets, while the body lets go of the day. No effort and no experience are needed.</p>
           <ul>
@@ -64,7 +76,7 @@
       </div>
     </section>
 
-    <section>
+    <section data-class="private-session">
       <h2>Private Sessions</h2>
       <p>A private session is one hour with an instructor, planned around you. It can be a gentle first step before joining a group, or a way to adapt yoga to an injury, limited mobility or a health condition.</p>
       <ul>

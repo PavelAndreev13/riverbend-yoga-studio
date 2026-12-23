@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
@@ -66,51 +67,56 @@
           <legend>Your details</legend>
           <p>
             <label for="full-name">Full name</label>
-            <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="2" maxlength="80" required>
+            <input type="text" id="full-name" name="full-name" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="full-name-error">
+            <span class="error" id="full-name-error"></span>
           </p>
           <p>
             <label for="email">Email address</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <span class="error" id="email-error"></span>
           </p>
           <p>
             <label for="phone">Phone number (optional, for example 555-555-0142)</label>
-            <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" title="10 digits, for example 555-555-0142">
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}" title="10 digits, for example 555-555-0142" aria-describedby="phone-error">
+            <span class="error" id="phone-error"></span>
           </p>
         </fieldset>
 
         <fieldset class="choice-group">
           <legend>Preferred contact method</legend>
           <p>
-            <input type="radio" id="contact-email" name="contact-method" value="email" required>
+            <input type="radio" id="contact-email" name="contact-method" value="email" required aria-describedby="contact-method-error">
             <label for="contact-email">Email</label>
           </p>
           <p>
-            <input type="radio" id="contact-phone" name="contact-method" value="phone" required>
+            <input type="radio" id="contact-phone" name="contact-method" value="phone" required aria-describedby="contact-method-error">
             <label for="contact-phone">Phone</label>
           </p>
+          <span class="error" id="contact-method-error"></span>
         </fieldset>
 
         <fieldset class="choice-group">
           <legend>Experience level</legend>
           <p>
-            <input type="radio" id="exp-new" name="experience" value="new" required>
+            <input type="radio" id="exp-new" name="experience" value="new" required aria-describedby="experience-error">
             <label for="exp-new">New to yoga</label>
           </p>
           <p>
-            <input type="radio" id="exp-some" name="experience" value="some" required>
+            <input type="radio" id="exp-some" name="experience" value="some" required aria-describedby="experience-error">
             <label for="exp-some">Some experience</label>
           </p>
           <p>
-            <input type="radio" id="exp-experienced" name="experience" value="experienced" required>
+            <input type="radio" id="exp-experienced" name="experience" value="experienced" required aria-describedby="experience-error">
             <label for="exp-experienced">Experienced</label>
           </p>
+          <span class="error" id="experience-error"></span>
         </fieldset>
 
         <fieldset>
           <legend>Your request</legend>
           <p>
             <label for="interest">Class or event you are interested in</label>
-            <select id="interest" name="interest" required>
+            <select id="interest" name="interest" required autocomplete="off" aria-describedby="interest-error interest-hint">
               <option value="">Choose a class or workshop</option>
               <option value="not-sure">Not sure yet, please help me choose</option>
               <optgroup label="Classes">
@@ -125,6 +131,8 @@
                 <option value="desk-reset">Desk Reset: Lunch-Hour Stretch (January 20)</option>
               </optgroup>
             </select>
+            <span class="error" id="interest-error"></span>
+            <span class="hint" id="interest-hint"></span>
           </p>
           <p>
             <label for="message">Message (optional)</label>
@@ -132,6 +140,7 @@
           </p>
         </fieldset>
 
+        <p class="form-status" id="form-status" role="status" tabindex="-1"></p>
         <p><button type="submit">Request a spot</button></p>
       </form>
     </section>

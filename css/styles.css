@@ -333,6 +333,64 @@ summary {
   cursor: pointer;
 }
 
+/* Class finder */
+.finder-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-s);
+}
+
+.finder-options button,
+.favorite-button {
+  background-color: var(--color-white);
+  color: var(--color-teal);
+}
+
+.finder-options button:hover,
+.favorite-button:hover {
+  background-color: var(--color-cream);
+}
+
+.finder-options button[aria-pressed="true"],
+.favorite-button[aria-pressed="true"] {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+}
+
+.finder-result {
+  max-width: var(--measure);
+  margin-bottom: var(--space-s);
+  padding: 0.75rem var(--space-s);
+  border-left: var(--accent-line);
+  border-radius: 0.5rem;
+  background-color: var(--color-white);
+}
+
+.finder-result p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.finder-result ul {
+  margin: var(--space-xs) 0 0;
+}
+
+.finder-result ul:empty {
+  display: none;
+}
+
+.favorite-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.favorite-row a {
+  padding: var(--space-xs) 0;
+}
+
 /* Tables */
 .table-wrap {
   overflow-x: auto;
@@ -427,6 +485,7 @@ textarea {
   border-radius: 0.5rem;
   background-color: var(--color-white);
   color: var(--color-teal);
+  scroll-margin-top: 6rem;
 }
 
 select {
@@ -472,12 +531,46 @@ input[type="radio"]:checked + label {
   font-weight: 700;
 }
 
-input:user-invalid,
-select:user-invalid,
-textarea:user-invalid {
+form:not([novalidate]) input:user-invalid,
+form:not([novalidate]) select:user-invalid,
+form:not([novalidate]) textarea:user-invalid {
   border-style: dashed;
   border-width: 3px;
   background-color: var(--color-cream);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-style: dashed;
+  border-width: 3px;
+  background-color: var(--color-cream);
+}
+
+.error,
+.hint {
+  display: block;
+  margin-top: 0.375rem;
+}
+
+.error {
+  padding-left: 0.75rem;
+  border-left: var(--accent-line);
+  font-weight: 700;
+}
+
+.form-status {
+  padding: var(--space-s);
+  border: var(--border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.error:empty,
+.hint:empty,
+.form-status:empty {
+  display: none;
 }
 
 button {

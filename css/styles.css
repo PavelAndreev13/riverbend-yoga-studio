@@ -490,6 +490,7 @@ textarea {
 
 select {
   height: 3rem;
+  overflow: clip;
 }
 
 textarea {
@@ -556,6 +557,7 @@ select[aria-invalid="true"] {
   padding-left: 0.75rem;
   border-left: var(--accent-line);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .form-status {

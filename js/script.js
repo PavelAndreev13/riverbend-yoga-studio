@@ -205,6 +205,9 @@ function addFavoriteButtons() {
 }
 
 function toggleFavorite(id) {
+  const button = document.querySelector(`[data-favorite="${id}"]`);
+  const oldTop = button.getBoundingClientRect().top;
+
   if (favoriteId === id) {
     favoriteId = "";
     removeStorage(storageKeys.favorite);
@@ -213,6 +216,9 @@ function toggleFavorite(id) {
     writeStorage(storageKeys.favorite, id);
   }
   showFavorite();
+
+  // The favorite box opens above the classes, so scroll to keep the button in place
+  window.scrollBy(0, button.getBoundingClientRect().top - oldTop);
 }
 
 function showFavorite() {
@@ -281,6 +287,9 @@ function handleSubmit(event) {
   if (invalid.length > 0) {
     showErrorCount();
     requestForm.querySelector(`[name="${invalid[0]}"]`).focus();
+    document
+      .getElementById(`${invalid[0]}-error`)
+      .parentElement.scrollIntoView({ block: "center" });
     return;
   }
   showConfirmation();
